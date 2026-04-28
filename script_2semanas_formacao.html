@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2 Semanas Para a Formação — Instituto Avatariom</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0804;
+    --bg2: #130f08;
+    --gold: #d4a943;
+    --gold-light: #f0cc7a;
+    --gold-dim: #8a6a28;
+    --amber: #e8832a;
+    --white: #f0ead8;
+    --muted: #8a7d60;
+    --card: rgba(255,240,200,0.03);
+    --border: rgba(212,169,67,0.2);
+    --border-hover: rgba(212,169,67,0.4);
+    --green: #5db87a;
+    --rose: #c47a6a;
+    --blue: #6a9fd4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    line-height: 1.75;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* TEXTURE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(212,169,67,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 90% 80%, rgba(232,131,42,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* GRAIN */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .wrapper {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 64px 24px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HEADER */
+  .header {
+    text-align: center;
+    margin-bottom: 64px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .pre-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+  }
+
+  .pre-tag::before,
+  .pre-tag::after {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--gold-dim);
+  }
+
+  .header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 6vw, 54px);
+    font-weight: 700;
+    color: var(--gold-light);
+    line-height: 1.1;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+
+  .header h1 em {
+    font-style: italic;
+    color: var(--white);
+  }
+
+  .header .subtitle {
+    font-size: 14px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-top: 12px;
+  }
+
+  /* OFERTA BOX */
+  .oferta-box {
+    background: linear-gradient(135deg, rgba(212,169,67,0.1), rgba(232,131,42,0.06));
+    border: 1px solid rgba(212,169,67,0.35);
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .oferta-box::before {
+    content: '★ OFERTA DESTA CAMPANHA ★';
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: var(--gold-dim);
+    font-weight: 600;
+  }
+
+  .oferta-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 16px;
+  }
+
+  .oferta-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .oferta-items li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 14.5px;
+    color: var(--white);
+  }
+
+  .oferta-items li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 10px;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .oferta-items strong { color: var(--gold-light); }
+
+  .oferta-prazo {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(212,169,67,0.2);
+    font-size: 13px;
+    color: var(--amber);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  /* FASE HEADER */
+  .fase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 40px 0 20px;
+  }
+
+  .fase-tag {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .fase-1 { background: rgba(90,180,120,0.12); color: var(--green); border: 1px solid rgba(90,180,120,0.3); }
+  .fase-2 { background: rgba(106,159,212,0.12); color: var(--blue); border: 1px solid rgba(106,159,212,0.3); }
+  .fase-3 { background: rgba(212,169,67,0.12); color: var(--gold); border: 1px solid rgba(212,169,67,0.3); }
+
+  .fase-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .fase-desc {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  /* DAY CARD */
+  .day-card {
+    margin-bottom: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--card);
+    transition: border-color 0.3s, transform 0.2s;
+    cursor: pointer;
+  }
+
+  .day-card:hover {
+    border-color: var(--border-hover);
+    transform: translateY(-1px);
+  }
+
+  .day-card.open { border-color: rgba(212,169,67,0.35); }
+
+  .day-card-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px;
+    user-select: none;
+  }
+
+  .day-pill {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--bg);
+    padding: 4px 14px;
+    border-radius: 20px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .pill-1 { background: var(--green); }
+  .pill-3 { background: var(--green); }
+  .pill-5 { background: var(--green); }
+  .pill-7 { background: var(--blue); }
+  .pill-9 { background: var(--blue); }
+  .pill-11 { background: var(--gold); }
+  .pill-13 { background: var(--amber); }
+  .pill-14 { background: var(--rose); }
+
+  .day-info { flex: 1; }
+
+  .day-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.3;
+  }
+
+  .day-info p {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .day-toggle {
+    color: var(--gold-dim);
+    font-size: 16px;
+    transition: transform 0.3s;
+    flex-shrink: 0;
+  }
+
+  .day-card.open .day-toggle { transform: rotate(180deg); }
+
+  .day-body {
+    display: none;
+    padding: 0 24px 24px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+
+  .day-card.open .day-body { display: block; }
+
+  /* BUBBLES */
+  .msg-label {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gold-dim);
+  }
+
+  .msg-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .bubble-msg {
+    background: rgba(212,169,67,0.06);
+    border-left: 3px solid var(--gold-dim);
+    border-radius: 10px;
+    padding: 16px 18px;
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: var(--white);
+    margin-bottom: 14px;
+  }
+
+  .bubble-obs {
+    background: rgba(255,255,255,0.03);
+    border-left: 3px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .hl { color: var(--gold-light); font-weight: 500; }
+  .hl-amber { color: var(--amber); font-weight: 500; }
+  .hl-green { color: var(--green); font-weight: 500; }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 20px 0;
+  }
+
+  /* RESUMO TIMELINE */
+  .timeline {
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid var(--border);
+  }
+
+  .timeline h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 28px;
+    text-align: center;
+  }
+
+  .tl-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--card);
+  }
+
+  .tl-day {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold);
+    min-width: 44px;
+    padding-top: 1px;
+  }
+
+  .tl-content { flex: 1; }
+
+  .tl-title {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--white);
+  }
+
+  .tl-desc {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .tl-fase {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 10px;
+    flex-shrink: 0;
+    align-self: center;
+  }
+
+  /* FOOTER */
+  .footer {
+    margin-top: 64px;
+    text-align: center;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  @media (max-width: 600px) {
+    .day-card-header { padding: 14px 16px; }
+    .day-body { padding: 0 16px 20px; padding-top: 16px; }
+    .fase-desc { display: none; }
+    .oferta-box { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="pre-tag">Instituto Avatariom</div>
+    <h1>2 Semanas<br><em>Para a Formação</em></h1>
+    <p class="subtitle">Campanha de reativação · Pessoas que fizeram a Ativação 5D e ainda não fecharam</p>
+  </div>
+
+  <!-- OFERTA -->
+  <div class="oferta-box">
+    <h3>Condição especial desta campanha</h3>
+    <ul class="oferta-items">
+      <li><strong>R$4.500 à vista</strong> — desconto de R$500 sobre o valor normal de R$5.000</li>
+      <li><strong>Ou 12x no cartão</strong> com acréscimo da maquininha</li>
+      <li><strong>Bônus exclusivo:</strong> 2 sessões de Cura Profunda com terapeuta TQ5D — valor de R$500 cada</li>
+    </ul>
+    <div class="oferta-prazo">⚡ Condição válida somente para quem fechar até dia 15 — exclusiva para quem já fez a Ativação 5D</div>
+  </div>
+
+  <!-- FASE 1 -->
+  <div class="fase-header">
+    <span class="fase-tag fase-1">Fase 1</span>
+    <div class="fase-line"></div>
+    <span class="fase-desc">Dias 1, 3 e 5 · Reacender o desejo</span>
+  </div>
+
+  <!-- DIA 1 -->
+  <div class="day-card open" onclick="toggleCard(this)">
+    <div class="day-card-header">
+      <span class="day-pill pill-1">Dia 1</span>
+      <div class="day-info">
+        <h3>Reativar a memória da experiência</h3>
+        <p>Reabre o canal emocional sem mencionar a formação</p>
+      </div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="msg-label">Mensagem</div>
+      <div class="bubble-msg">
+        Oi <span class="hl">[NOME]</span>! 🙏<br><br>
+        Aqui é <span class="hl">[SEU NOME]</span> do Instituto Avatariom.<br><br>
+        Faz um tempo que você fez sua Ativação 5D com a gente… e eu fico pensando: como você está desde então? O que mudou no seu campo? ✨<br><br>
+        Me conta um pouquinho 😊
+      </div>
+      <div class="bubble-obs">
+        Não mencione a formação nem o preço ainda. O objetivo é apenas reabrir o canal. Qualquer resposta — mesmo curta — já é uma abertura. Se o lead responder, acolha o que ele disse antes de avançar para o próximo passo.
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 3 -->
+  <div class="day-card" onclick="toggleCard(this)">
+    <div class="day-card-header">
+      <span class="day-pill pill-3">Dia 3</span>
+      <div class="day-info">
+        <h3>Reconhecer a experiência sem invadir o sigilo</h3>
+        <p>Honra o que a pessoa viveu e abre a conversa para o próximo passo</p>
+      </div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="msg-label">Mensagem</div>
+      <div class="bubble-msg">
+        <span class="hl">[NOME]</span> 🌟<br><br>
+        Sei que o que você viveu na Ativação é algo muito particular — e fico feliz que você teve essa experiência.<br><br>
+        Muita gente que passa por isso fica com uma pergunta que não sai da cabeça depois:<br><br>
+        <em>"E agora, qual é o próximo passo?"</em><br><br>
+        Posso te contar o que vem depois disso? 🙏
+      </div>
+      <div class="bubble-obs">
+        Não tente recriar ou evocar detalhes da sessão — esse momento é privado entre terapeuta e cliente. A mensagem honra a experiência de forma ampla e abre espaço para o lead falar do que sentiu, sem forçar.
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 5 -->
+  <div class="day-card" onclick="toggleCard(this)">
+    <div class="day-card-header">
+      <span class="day-pill pill-5">Dia 5</span>
+      <div class="day-info">
+        <h3>Revelar a turma + plantar a oferta</h3>
+        <p>Proximidade da formação com primeira menção à condição especial</p>
+      </div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="msg-label">Mensagem</div>
+      <div class="bubble-msg">
+        <span class="hl">[NOME]</span>! 🔮<br><br>
+        Queria te avisar pessoalmente: a próxima turma da <span class="hl">Formação Terapia Quântica 5D</span> começa em <span class="hl">[DATA DE INÍCIO]</span> — e as vagas estão se fechando.<br><br>
+        Você já sentiu a TQ5D no seu campo. Você já sabe o que ela é capaz de fazer.<br><br>
+        Essa turma é o próximo passo natural para quem viveu o que você viveu na Ativação — e para quem fechar agora, liberamos uma <span class="hl">condição especial</span> que não vai se repetir.<br><br>
+        Quer que eu te explique como funciona? 😊
+      </div>
+      <div class="bubble-obs">
+        Não revele o valor ou os detalhes da oferta ainda — espere o lead demonstrar interesse e responder. Isso cria curiosidade e mantém a conversa ativa. Se ele perguntar "qual condição?", aí você revela tudo.
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 2 -->
+  <div class="fase-header">
+    <span class="fase-tag fase-2">Fase 2</span>
+    <div class="fase-line"></div>
+    <span class="fase-desc">Dias 7 e 9 · Urgência e remoção de objeção</span>
+  </div>
+
+  <!-- DIA 7 -->
+  <div class="day-card" onclick="toggleCard(this)">
+    <div class="day-card-header">
+      <span class="day-pill pill-7">Dia 7</span>
+      <div class="day-info">
+        <h3>Quebrar a objeção antes que ela paralise</h3>
+        <p>Nomeia os "e se" e convida o lead a revelar o que trava</p>
+      </div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="msg-label">Mensagem</div>
+      <div class="bubble-msg">
+        <span class="hl">[NOME]</span>, quero ser honesto(a) com você 🙏<br><br>
+        Sei que às vezes a gente sente o chamado com clareza… mas na hora de dar o passo, aparecem os "e se":<br><br>
+        <em>"E se não for o momento certo?"</em><br>
+        <em>"E se eu não conseguir aplicar?"</em><br>
+        <em>"E se for muito intenso para mim?"</em><br><br>
+        Esses pensamentos são normais — e sabe o que é curioso? Eles também são um <span class="hl">bloqueio vibracional</span>.<br><br>
+        A Formação TQ5D existe exatamente para dissolver isso. E você já sabe disso — sentiu na Ativação.<br><br>
+        O que está travando você agora, <span class="hl">[NOME]</span>? Me fala com sinceridade 💛
+      </div>
+      <div class="bubble-obs">
+        Essa mensagem provoca a revelação da objeção real. Quando o lead responder, acolha com empatia antes de qualquer argumento. As objeções mais comuns são: valor, tempo, insegurança de aplicar e "preciso pensar mais". Trate cada uma com acolhimento e conduza para a oferta.
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 9 -->
+  <div class="day-card" onclick="toggleCard(this)">
+    <div class="day-card-header">
+      <span class="day-pill pill-9">Dia 9</span>
+      <div class="day-info">
+        <h3>Identidade de grupo + prova social</h3>
+        <p>Coloca o lead dentro de um grupo que já decidiu</p>
+      </div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="msg-label">Mensagem</div>
+      <div class="bubble-msg">
+        <span class="hl">[NOME]</span> 🌟<br><br>
+        As pessoas que já confirmaram presença nessa turma têm algo em comum com você:<br><br>
+        Já despertaram. Já sentiram o chamado. Já provaram que a TQ5D funciona no próprio campo.<br><br>
+        E decidiram que <span class="hl">não queriam mais esperar</span> pela próxima vez que a turma abrisse.<br><br>
+        Você faz parte desse grupo, <span class="hl">[NOME]</span>.<br><br>
+        A questão é: você vai estar na sala com eles? 🔮
+      </div>
+      <div class="bubble-obs">
+        Tom de pertencimento — não de pressão. O lead já está próximo do sim. Essa mensagem move o sentimento de "ainda não decidi" para "estou ficando para trás". Se responder com interesse, vá direto para a oferta.
+      </div>
+    </div>
+  </div>
+
+  <!-- FASE 3 -->
+  <div class="fase-header">
+    <span class="fase-tag fase-3">Fase 3</span>
+    <div class="fase-line"></div>
+    <span class="fase-desc">Dias 11, 13 e 14 · Escassez real e fechamento</span>
+  </div>
+
+  <!-- DIA 11 -->
+  <div class="day-card" onclick="toggleCard(this)">
+    <div class="day-card-header">
+      <span class="day-pill pill-11">Dia 11</span>
+      <div class="day-info">
+        <h3>Reforçar a oferta + urgência de prazo</h3>
+        <p>Para quem ainda não respondeu — revela tudo com prazo claro</p>
+      </div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="msg-label">Mensagem — para quem ainda não viu a oferta</div>
+      <div class="bubble-msg">
+        <span class="hl">[NOME]</span>, quero garantir que você soube da condição especial antes que encerre 🎁<br><br>
+        Para quem já fez a Ativação 5D e fechar até <span class="hl-amber">dia 15</span>:<br><br>
+        ✦ <span class="hl">R$4.500 à vista</span> — desconto de R$500 sobre o valor normal<br>
+        ✦ <span class="hl">Ou 12x no cartão</span> com acréscimo<br>
+        ✦ <span class="hl">Bônus exclusivo:</span> 2 sessões de Cura Profunda com nossos terapeutas TQ5D — valor de R$500 cada 🌟<br><br>
+        Faltam <span class="hl-amber">4 dias</span> para o prazo encerrar e a formação começar.<br><br>
+        Me manda uma mensagem agora e a gente resolve tudo 🙏
+      </div>
+      <div class="bubble-obs">
+        Use essa mensagem para quem ainda não engajou com a oferta. Para quem já viu e não fechou, adapte: "Só passando para lembrar que a condição especial encerra dia 15 — ainda dá tempo de garantir sua vaga com o desconto e o bônus 🙏"
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 13 -->
+  <div class="day-card" onclick="toggleCard(this)">
+    <div class="day-card-header">
+      <span class="day-pill pill-13">Dia 13</span>
+      <div class="day-info">
+        <h3>Urgência máxima — prazo encerrando amanhã</h3>
+        <p>Escassez real de tempo + reforço da oferta</p>
+      </div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="msg-label">Mensagem</div>
+      <div class="bubble-msg">
+        <span class="hl">[NOME]</span>! ⚡<br><br>
+        Faltam <span class="hl">2 dias</span> para o início da Formação TQ5D.<br><br>
+        A condição especial de <span class="hl">R$4.500 + 2 sessões de Cura Profunda</span> encerra <span class="hl-amber">amanhã, dia 15</span>.<br><br>
+        Depois disso o valor volta para R$5.000 e o bônus não estará mais disponível.<br><br>
+        Você já sentiu. Você já sabe. O que falta é só uma decisão. 🔮<br><br>
+        Estou aqui para te ajudar a dar esse passo agora 🙏
+      </div>
+      <div class="bubble-obs">
+        Tom mais direto e urgente — adequado para quem chegou até aqui sem fechar. A escassez precisa ser real: não repita essa oferta após o dia 15.
+      </div>
+    </div>
+  </div>
+
+  <!-- DIA 14 -->
+  <div class="day-card" onclick="toggleCard(this)">
+    <div class="day-card-header">
+      <span class="day-pill pill-14">Dia 14</span>
+      <div class="day-info">
+        <h3>Último dia — chamada direta e encerramento</h3>
+        <p>Mensagem final com abertura de porta para a próxima turma</p>
+      </div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+      <div class="msg-label">Mensagem</div>
+      <div class="bubble-msg">
+        <span class="hl">[NOME]</span>, hoje é o último dia 🌟<br><br>
+        A Formação Terapia Quântica 5D começa amanhã.<br><br>
+        Você foi um dos poucos que sentiu a TQ5D na prática — e sabe que o que sentiu na Ativação é só uma fração do que a Formação entrega.<br><br>
+        Se você fechar hoje, ainda garantimos sua vaga com a condição especial:<br><br>
+        ✦ <span class="hl">R$4.500 à vista</span> ou <span class="hl">12x no cartão</span><br>
+        ✦ <span class="hl">+ 2 sessões de Cura Profunda</span> com nossos terapeutas<br><br>
+        Me chama agora — estou esperando por você 🙏🔮
+      </div>
+
+      <hr class="divider">
+
+      <div class="msg-label">Se não fechar até o fim do dia</div>
+      <div class="bubble-msg">
+        <span class="hl">[NOME]</span> 🙏<br><br>
+        A turma começa amanhã e a condição especial encerrou hoje.<br><br>
+        Mas quero que você saiba: o seu momento vai chegar — e quando chegar, estaremos aqui.<br><br>
+        Quando abrirmos a próxima turma, você será um dos primeiros a saber. 🌟<br><br>
+        Luz e proteção pra você 🔮✨
+      </div>
+      <div class="bubble-obs">
+        Encerramento com porta aberta — mantém o relacionamento para a próxima turma. Adicione esse lead em uma lista separada de "interessados para próxima turma".
+      </div>
+    </div>
+  </div>
+
+  <!-- OBJEÇÕES COMUNS -->
+  <div class="fase-header" style="margin-top: 48px;">
+    <span class="fase-tag" style="background:rgba(196,122,106,0.12);color:var(--rose);border:1px solid rgba(196,122,106,0.3);">Objeções</span>
+    <div class="fase-line"></div>
+    <span class="fase-desc">Respostas para os bloqueios mais comuns</span>
+  </div>
+
+  <div class="day-card" onclick="toggleCard(this)">
+    <div class="day-card-header">
+      <span class="day-pill" style="background:var(--rose);">💬</span>
+      <div class="day-info">
+        <h3>Respostas para objeções frequentes</h3>
+        <p>"Não tenho o valor", "preciso pensar", "não tenho tempo"</p>
+      </div>
+      <span class="day-toggle">▾</span>
+    </div>
+    <div class="day-body">
+
+      <div class="msg-label" style="color:var(--rose);">Objeção: "Não tenho o valor agora"</div>
+      <div class="bubble-msg">
+        Entendo completamente, <span class="hl">[NOME]</span> 🙏<br><br>
+        Por isso existe a opção de <span class="hl">12x no cartão</span> — que deixa o investimento bem mais acessível no mês a mês.<br><br>
+        E as <span class="hl">2 sessões de Cura Profunda</span> no bônus valem R$500 cada — então você já recupera parte do investimento logo depois da formação.<br><br>
+        Quer que eu te mande os detalhes de como funciona o pagamento? 😊
+      </div>
+
+      <hr class="divider">
+
+      <div class="msg-label" style="color:var(--rose);">Objeção: "Preciso pensar mais / não tenho certeza"</div>
+      <div class="bubble-msg">
+        Faz todo sentido querer ter certeza, <span class="hl">[NOME]</span> 😊<br><br>
+        Me conta: o que ainda falta pra você se sentir seguro(a)? É sobre o conteúdo, o investimento, a logística…?<br><br>
+        Quero entender exatamente o que está na sua mente para te ajudar a chegar na clareza que você precisa 🙏
+      </div>
+      <div class="bubble-obs">
+        Nunca pressione quem diz "preciso pensar". Faça a pergunta e espere — a resposta vai revelar a objeção real por trás.
+      </div>
+
+      <hr class="divider">
+
+      <div class="msg-label" style="color:var(--rose);">Objeção: "Não tenho tempo / minha agenda está cheia"</div>
+      <div class="bubble-msg">
+        Entendo, <span class="hl">[NOME]</span> — a vida agitada é real 🙏<br><br>
+        Mas deixa eu te contar uma coisa: a Formação são <span class="hl">3 fins de semana</span> ao longo do tempo — cada nível acontece em um final de semana imersivo.<br><br>
+        Dá para encaixar na maioria das agendas. E muita gente que pensou "não tenho tempo" foi exatamente quem mais precisava desse espaço de cura e expansão.<br><br>
+        Quando é o seu próximo fim de semana livre? A gente vê se encaixa com as datas 😊
+      </div>
+
+      <hr class="divider">
+
+      <div class="msg-label" style="color:var(--rose);">Objeção: "Já faço outra formação / terapia"</div>
+      <div class="bubble-msg">
+        Que incrível que você já está nesse caminho, <span class="hl">[NOME]</span>! 🌟<br><br>
+        A TQ5D não substitui o que você já faz — ela <span class="hl">potencializa</span>.<br><br>
+        Muitos dos nossos alunos já eram terapeutas formados em outras metodologias e viram seus resultados multiplicarem depois da Formação — justamente porque a TQ5D atua no campo onde outras técnicas não chegam: proteção espiritual, ataques energéticos e elevação vibracional à 5D.<br><br>
+        O que você já faz hoje complementa perfeitamente o que vai aprender aqui 🙏
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TIMELINE RESUMO -->
+  <div class="timeline">
+    <h2>Cadência completa da campanha</h2>
+
+    <div class="tl-row">
+      <div class="tl-day">Dia 1</div>
+      <div class="tl-content">
+        <div class="tl-title">Reativar a memória da experiência</div>
+        <div class="tl-desc">Pergunta leve sobre como o lead está desde a sessão</div>
+      </div>
+      <span class="tl-fase fase-1">Fase 1</span>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-day">Dia 3</div>
+      <div class="tl-content">
+        <div class="tl-title">Reconhecer a experiência sem invadir o sigilo</div>
+        <div class="tl-desc">Honra o que a pessoa viveu e abre a conversa para o próximo passo</div>
+      </div>
+      <span class="tl-fase fase-1">Fase 1</span>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-day">Dia 5</div>
+      <div class="tl-content">
+        <div class="tl-title">Revelar a turma + plantar a oferta</div>
+        <div class="tl-desc">Proximidade da formação com primeira menção à condição especial — revela detalhes se o lead perguntar</div>
+      </div>
+      <span class="tl-fase fase-1">Fase 1</span>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-day">Dia 7</div>
+      <div class="tl-content">
+        <div class="tl-title">Quebrar a objeção antes que ela paralise</div>
+        <div class="tl-desc">Nomeia os "e se" e convida o lead a revelar o que trava</div>
+      </div>
+      <span class="tl-fase fase-2">Fase 2</span>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-day">Dia 9</div>
+      <div class="tl-content">
+        <div class="tl-title">Identidade de grupo + prova social</div>
+        <div class="tl-desc">Coloca o lead dentro de quem já decidiu entrar</div>
+      </div>
+      <span class="tl-fase fase-2">Fase 2</span>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-day">Dia 11</div>
+      <div class="tl-content">
+        <div class="tl-title">Reforçar a oferta + urgência de prazo</div>
+        <div class="tl-desc">Para quem ainda não viu a oferta — revela tudo com prazo claro de 4 dias</div>
+      </div>
+      <span class="tl-fase fase-3">Fase 3</span>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-day">Dia 13</div>
+      <div class="tl-content">
+        <div class="tl-title">Urgência máxima — prazo encerra amanhã</div>
+        <div class="tl-desc">Escassez real de tempo com reforço da oferta</div>
+      </div>
+      <span class="tl-fase fase-3">Fase 3</span>
+    </div>
+
+    <div class="tl-row">
+      <div class="tl-day">Dia 14</div>
+      <div class="tl-content">
+        <div class="tl-title">Último dia — chamada direta e encerramento</div>
+        <div class="tl-desc">Fechamento ou encerramento com porta aberta para próxima turma</div>
+      </div>
+      <span class="tl-fase fase-3">Fase 3</span>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p>Instituto Avatariom · 2 Semanas Para a Formação TQ5D</p>
+  </div>
+
+</div>
+
+<script>
+  function toggleCard(card) {
+    card.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
